@@ -7,10 +7,12 @@ type Pieza = { id: string; nombre: string; diametroCm: number | null; alturaCm: 
 export function Escala({ forma, piezas, elegida, onElegir }: { forma: string; piezas: Pieza[]; elegida: string; onElegir: (id: string) => void }) {
   const con = useMemo(() => piezas.filter((p) => p.diametroCm && p.alturaCm) as (Pieza & { diametroCm: number; alturaCm: number })[], [piezas]);
   if (con.length < 2) return null;
-  const alto = Math.max(...con.map((p) => p.alturaCm)), sep = Math.max(2.5, alto * 0.06), regla = alto * 0.16;
+  const alto = Math.max(...con.map((p) => p.alturaCm)), sep = Math.max(2.5, alto * 0.06);
+  const ancho = con.reduce((n, p) => n + p.diametroCm + sep, sep);
+  const fs = alto * 0.062 * Math.max(1, ancho / (alto * 2)), regla = fs * 1.6;
   let x = regla + sep;
   const pos = con.map((p) => { const r = { ...p, x }; x += p.diametroCm + sep; return r; });
-  const techo = alto * 0.14, base = techo + alto, fs = alto * 0.062 * Math.max(1, x / (alto * 2.2)), paso = alto > 30 ? 10 : 5;
+  const techo = alto * 0.14, base = techo + alto, paso = alto > 30 ? 10 : 5;
   const act = pos.find((p) => p.id === elegida);
   return (
     <svg viewBox={`0 0 ${x} ${base + fs * 1.9}`} className="block w-full select-none" role="img" aria-label="Comparación de medidas a escala">

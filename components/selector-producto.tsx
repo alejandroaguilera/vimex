@@ -12,9 +12,9 @@ type P = { slug: string; nombre: string; forma: string | null; descripcion: stri
 
 export function SelectorProducto({ p, whats }: { p: P; whats: string }) {
   const { agregar } = useCarrito();
-  const primera = p.variantes.find((v) => v.disponible) ?? p.variantes[0];
+  const primera = p.variantes.find((v) => v.disponible && v.alturaCm) ?? p.variantes.find((v) => v.disponible) ?? p.variantes[0];
   const [id, setId] = useState(primera.id);
-  const [foto, setFoto] = useState(p.imagenes[0] ?? "");
+  const [foto, setFoto] = useState((p.forma === "pecera" && primera.imagen) || (p.imagenes[0] ?? ""));
   const [color, setColor] = useState(p.colores.length ? (p.colores.length === 1 ? p.colores[0] : "Surtido") : null);
   const [cajas, setCajas] = useState(1);
   const [agregado, setAgregado] = useState("");

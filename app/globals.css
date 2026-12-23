@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tinta: #1e1a3c;
+  --color-humo: #5c5a73;
+  --color-vidrio: #edf4f5;
+  --color-vidrio2: #dde9eb;
+  --color-linea: #cddcdf;
+  --color-cian: #22a9e6;
+  --color-magenta: #b5146c;
+  --color-magenta2: #8f0d54;
+  --color-ambar: #f2a72c;
+  --color-violeta: #584a9d;
+  --font-sans: var(--fuente-texto), system-ui, sans-serif;
+  --font-titulo: var(--fuente-titulo), system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-tinta font-sans antialiased; }
+  h1, h2, h3 { @apply font-titulo font-extrabold tracking-tight text-balance; }
+  p { text-wrap: pretty; }
+  button, summary, [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-cian); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #22a9e640; }
+}
+
+@layer components {
+  .marco { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .boton { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-magenta px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-magenta2 disabled:opacity-50; }
+  .boton-linea { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-tinta px-6 py-2.5 text-center font-semibold text-tinta transition-colors hover:bg-tinta hover:text-white; }
+  .boton-whats { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0b7a43] px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-[#075e33]; }
+  .campo { @apply block min-h-12 w-full rounded-lg border border-[#8fa3a8] bg-white px-3 py-2.5 text-base text-tinta; }
+  .campo-chico { @apply min-h-10 w-full min-w-0 rounded-md border border-[#8fa3a8] bg-white px-2 py-1.5 text-base tabular-nums sm:text-sm; }
+  .etiqueta { @apply mb-1.5 block text-sm font-semibold; }
+  .ficha { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border border-linea bg-white px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-tinta; }
+  .ficha-activa { @apply border-tinta bg-tinta text-white; }
+  .foto { mix-blend-mode: multiply; }
+  .enlace { @apply font-semibold text-magenta underline decoration-1 underline-offset-4 hover:decoration-2; }
+  .prosa { @apply max-w-2xl; }
+  .prosa h2 { @apply mt-10 mb-3 text-2xl; }
+  .prosa p, .prosa li { @apply mb-3 leading-relaxed text-humo; }
+  .prosa ul { @apply list-disc pl-5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .florero { animation: subir .7s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes subir { from { opacity: 0; transform: translateY(28px); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

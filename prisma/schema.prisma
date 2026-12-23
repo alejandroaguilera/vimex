@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Producto {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  nombre      String
+  categoria   String
+  tamano      String?
+  acabado     String
+  descripcion String
+  usos        String[]
+  colores     String[]
+  imagenes    String[]
+  /// "cilindro" o "pecera": permite dibujar las medidas a escala.
+  forma       String?
+  destacado   Boolean    @default(false)
+  activo      Boolean    @default(true)
+  orden       Int        @default(0)
+  creado      DateTime   @default(now())
+  actualizado DateTime   @updatedAt
+  variantes   Variante[]
+
+  @@index([categoria, activo])
+}
+
+model Variante {
+  id               String        @id @default(cuid())
+  clave            String        @unique
+  nombre           String
+  diametroCm       Float?
+  alturaCm         Float?
+  piezasCaja       Int?
+  /// Precio por pieza con IVA incluido, en centavos. Null = se cotiza.
+  precioCentavos   Int?
+  /// Precio por pieza al llegar a volDesdeCajas cajas.
+  volCentavos      Int?
+  volDesdeCajas    Int?
+  disponible       Boolean       @default(true)
+  imagen           String?
+  orden            Int           @default(0)
+  productoId       String
+  producto         Producto      @relation(fields: [productoId], references: [id], onDelete: Cascade)
+  lineas           PedidoLinea[]
+
+  @@index([productoId])
+}
+
+enum EstadoPedido {
+  NUEVO
+  COTIZADO
+  PAGADO
+  ENVIADO
+  ENTREGADO
+  CANCELADO
+}
+
+model Pedido {
+  id            String        @id @default(cuid())
+  folio         Int           @unique @default(autoincrement())
+  token         String        @unique
+  estado        EstadoPedido  @default(NUEVO)
+  nombre        String
+  negocio       String?
+  telefono      String
+  correo        String?
+  entrega       String
+  cp            String?
+  estadoMx      String?
+  ciudad        String?
+  direccion     String?
+  factura       Boolean       @default(false)
+  rfc           String?
+  notas         String?
+  fleteCentavos Int?
+  ligaPago      String?
+  guia          String?
+  mensaje       String?
+  creado        DateTime      @default(now())
+  actualizado   DateTime      @updatedAt
+  lineas        PedidoLinea[]
+
+  @@index([estado, creado])
+}
+
+model PedidoLinea {
+  id             String    @id @default(cuid())
+  pedidoId       String
+  pedido         Pedido    @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  varianteId     String?
+  variante       Variante? @relation(fields: [varianteId], references: [id], onDelete: SetNull)
+  descripcion    String
+  clave          String
+  color          String?
+  cajas          Int
+  piezasCaja     Int?
+  precioCentavos Int?
+  orden          Int       @default(0)
+
+  @@index([pedidoId])
+}
+
+model Ajuste {
+  clave String @id
+  valor String
+}
+
+model Imagen {
+  id     String   @id @default(cuid())
+  datos  Bytes
+  creado DateTime @default(now())
+}
